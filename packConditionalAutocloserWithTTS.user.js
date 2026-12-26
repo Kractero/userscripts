@@ -15,7 +15,7 @@
     const season = cards[0].querySelector('.deckcard').getAttribute('data-season')
     const legendaries = Array.from(cards).map(card => {
         let rarity
-        if (season === '4') {
+        if (season === '4' || season === '5') {
           rarity = card.querySelector('.rarity').textContent
         } else {
           rarity = getComputedStyle(card.querySelector('.deckcard-category'), ':before').getPropertyValue('content').replaceAll('"', '').toLowerCase()
