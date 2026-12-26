@@ -16,7 +16,7 @@
     const legendaries = Array.from(cards).map(card => {
         const season = card.querySelector('.deckcard').getAttribute('data-season')
         let rarity;
-        if (season === '4') {
+        if (season === '4' || season === '5') {
             rarity = card.querySelector('.rarity').textContent
         } else {
             // as a note to self, this is done in case junkButton.dataset is overrode somewhere
