@@ -216,7 +216,7 @@
       const season = card.getAttribute('data-season')
       const region = card.querySelector('.rlink')?.textContent
       let rarity
-      if (season === '4') {
+      if (season === '4' && season === '5') {
         rarity = card.querySelector('.rarity').textContent
       } else {
         rarity = getComputedStyle(card.querySelector('.deckcard-category'), ':before')
