@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name        Bulk Collection Edit
-// @version     1.2
+// @version     1.3
 // @match       https://www.nationstates.net/page=deck/collection=*
 // @grant       none
 // @author      Kractero
@@ -100,6 +100,9 @@
       searchParams.set(`selected_${idseason}`, 'on')
     })
     searchParams.set('save_collection', '1')
+    document.querySelectorAll('form button, form input[type="submit"]').forEach(b => (b.disabled = true))
+    saveButton.disabled = true
+    textarea.disabled = true
     const res = await fetch(
       `${location.href}&script=BulkCollectionEdit__by_Kractero__usedBy_${nation}&userclick=${Date.now()}`,
       {
@@ -112,5 +115,10 @@
       }
     )
     if (res.ok) location.reload()
+  })
+
+  document.addEventListener('submit', () => {
+    saveButton.disabled = true
+    textarea.disabled = true
   })
 })()
